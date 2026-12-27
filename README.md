@@ -183,28 +183,57 @@ Kode ini awalnya satu repo dengan aplikasi Android, lalu dipisah pada 27 Desembe
 
 **21 Desember 2026**
 
-- **Tabel dan data contoh** ([`b85bf0a`](https://github.com/Noryy17/0108_API_MakMur/commit/b85bf0a), [`dd71be2`](https://github.com/Noryy17/0108_API_MakMur/commit/dd71be2)): Tabel katalog dibuat saat `db:init`, dan `db:seed:catalog` mengisi data contoh.
-- **Endpoint katalog** ([`4625730`](https://github.com/Noryy17/0108_API_MakMur/commit/4625730), [`3ccb83d`](https://github.com/Noryy17/0108_API_MakMur/commit/3ccb83d)): Daftar dan detail tempat makan beserta menunya di `/api/places`.
+- **Tabel katalog** ([`b85bf0a`](https://github.com/Noryy17/0108_API_MakMur/commit/b85bf0a)): `db:init` sekarang juga membuat tabel `place`, `category`, `menu`, dan `menu_category`.
+  - Kategori dibagi dua jenis, yaitu rasa dan penyajian. Nama yang sama dalam satu jenis ditolak.
+  - Satu menu bisa punya beberapa kategori lewat `menu_category`.
+  - Setiap menu wajib punya tanggal verifikasi harga.
+- **Data contoh** ([`dd71be2`](https://github.com/Noryy17/0108_API_MakMur/commit/dd71be2)): `npm run db:seed:catalog` mengisi dua warung contoh dengan lima menu.
+  - Perintahnya aman dijalankan lagi karena data yang sudah ada tidak ditimpa.
+- **Endpoint katalog** ([`4625730`](https://github.com/Noryy17/0108_API_MakMur/commit/4625730), [`3ccb83d`](https://github.com/Noryy17/0108_API_MakMur/commit/3ccb83d)): `GET /api/places` mengirim daftar tempat makan.
+  - `GET /api/places/:id` mengirim satu tempat makan beserta menu dan kategorinya.
+  - ID yang formatnya salah dijawab 400, dan tempat makan yang tidak ada dijawab 404.
+  - Keduanya bisa dibuka tanpa login karena Guest juga boleh melihat katalog.
 
 ### Minggu 7, Pertemuan 15 (24–30 Desember 2026)
 
 **24 Desember 2026**
 
-- **Pencarian dan filter** ([`8745719`](https://github.com/Noryy17/0108_API_MakMur/commit/8745719)): Cari nama, lalu saring rasa, penyajian, dan harga (`catalog-search.js`).
-- **Admin** ([`b12716f`](https://github.com/Noryy17/0108_API_MakMur/commit/b12716f)): Tambah, ubah, dan hapus tempat makan, kategori, dan menu (`admin.js`), ditambah tes otomatis pertama.
+- **Pencarian dan filter** ([`8745719`](https://github.com/Noryy17/0108_API_MakMur/commit/8745719)): `GET /api/places/search` mencari nama warung dan nama menu.
+  - Filter yang tersedia adalah rasa, penyajian, dan harga maksimal Rp15.000, Rp25.000, atau Rp35.000.
+  - Semua filter harus cocok pada menu yang sama, dan harga yang tepat di batas tetap ikut.
+  - Nilai dari pengguna dikirim lewat parameter query, bukan digabung ke teks SQL, supaya aman dari SQL injection.
+- **Admin** ([`b12716f`](https://github.com/Noryy17/0108_API_MakMur/commit/b12716f)): Tempat makan, kategori, dan menu bisa ditambah, diubah, dan dihapus.
+  - Semua rute Admin diperiksa. Tanpa login dijawab 401, dan akun yang bukan Admin dijawab 403.
+  - Menu dan kategorinya disimpan dalam satu transaksi. Kalau salah satu gagal, semuanya dibatalkan.
+  - Role Admin hanya bisa diberikan dari laptop dengan `npm run admin:grant`.
+  - Tes otomatis pertama dibuat, dan nama tesnya memakai kode kebutuhan dari SRS.
 
 **27 Desember 2026**
 
-- **Favorit** ([`1b709cb`](https://github.com/Noryy17/0108_API_MakMur/commit/1b709cb)): Simpan, lihat, dan hapus favorit (`favorites.js`).
-- **Pengajuan** ([`a31a696`](https://github.com/Noryy17/0108_API_MakMur/commit/a31a696), [`7009902`](https://github.com/Noryy17/0108_API_MakMur/commit/7009902), [`9bb327c`](https://github.com/Noryy17/0108_API_MakMur/commit/9bb327c), [`ae62c6b`](https://github.com/Noryy17/0108_API_MakMur/commit/ae62c6b), [`b7a6d3d`](https://github.com/Noryy17/0108_API_MakMur/commit/b7a6d3d), [`a8f44e9`](https://github.com/Noryy17/0108_API_MakMur/commit/a8f44e9), [`a913bc6`](https://github.com/Noryy17/0108_API_MakMur/commit/a913bc6)): Tabel `submission`, pengiriman oleh User, peninjauan oleh Admin, dan tesnya.
-- **Foto** ([`f8faf3b`](https://github.com/Noryy17/0108_API_MakMur/commit/f8faf3b), [`4ed1166`](https://github.com/Noryy17/0108_API_MakMur/commit/4ed1166), [`5132c83`](https://github.com/Noryy17/0108_API_MakMur/commit/5132c83), [`5e7b569`](https://github.com/Noryy17/0108_API_MakMur/commit/5e7b569), [`5e3386b`](https://github.com/Noryy17/0108_API_MakMur/commit/5e3386b), [`6eed7c8`](https://github.com/Noryy17/0108_API_MakMur/commit/6eed7c8)): Unggah foto JPG atau PNG, penyimpanan di folder `uploads`, dan tesnya.
-- **Hapus tempat makan** ([`c50a873`](https://github.com/Noryy17/0108_API_MakMur/commit/c50a873), [`de4d6c9`](https://github.com/Noryy17/0108_API_MakMur/commit/de4d6c9), [`c6deea8`](https://github.com/Noryy17/0108_API_MakMur/commit/c6deea8)): Menu dan favoritnya ikut terhapus dalam satu transaksi.
-- **Postman dan README** ([`b8b4af1`](https://github.com/Noryy17/0108_API_MakMur/commit/b8b4af1), [`4a75880`](https://github.com/Noryy17/0108_API_MakMur/commit/4a75880), [`c757006`](https://github.com/Noryy17/0108_API_MakMur/commit/c757006), [`c629f91`](https://github.com/Noryy17/0108_API_MakMur/commit/c629f91)): Koleksi Postman Admin dan cara menjalankan API.
+- **Favorit** ([`1b709cb`](https://github.com/Noryy17/0108_API_MakMur/commit/1b709cb)): User bisa menyimpan, melihat, dan menghapus tempat makan favorit.
+  - Pemilik favorit diambil dari sesi login, jadi favorit akun lain tidak bisa dibuka.
+  - Permintaan yang sama boleh dikirim dua kali tanpa membuat data dobel.
+- **Pengajuan** ([`a31a696`](https://github.com/Noryy17/0108_API_MakMur/commit/a31a696), [`7009902`](https://github.com/Noryy17/0108_API_MakMur/commit/7009902), [`9bb327c`](https://github.com/Noryy17/0108_API_MakMur/commit/9bb327c), [`ae62c6b`](https://github.com/Noryy17/0108_API_MakMur/commit/ae62c6b), [`b7a6d3d`](https://github.com/Noryy17/0108_API_MakMur/commit/b7a6d3d), [`a8f44e9`](https://github.com/Noryy17/0108_API_MakMur/commit/a8f44e9), [`a913bc6`](https://github.com/Noryy17/0108_API_MakMur/commit/a913bc6)): Tabel `submission` menyimpan usulan warung serta saran dan kritik.
+  - Admin bisa melihat daftar, membuka detail, dan mengubah tanda sudah dicek.
+  - Pengajuan yang belum dicek dikirim di urutan paling atas.
+  - Usulan tidak otomatis masuk katalog.
+- **Foto** ([`f8faf3b`](https://github.com/Noryy17/0108_API_MakMur/commit/f8faf3b), [`4ed1166`](https://github.com/Noryy17/0108_API_MakMur/commit/4ed1166), [`5132c83`](https://github.com/Noryy17/0108_API_MakMur/commit/5132c83), [`5e7b569`](https://github.com/Noryy17/0108_API_MakMur/commit/5e7b569), [`5e3386b`](https://github.com/Noryy17/0108_API_MakMur/commit/5e3386b), [`6eed7c8`](https://github.com/Noryy17/0108_API_MakMur/commit/6eed7c8)): Server hanya menerima JPG dan PNG, dan jenisnya dikenali dari isi file, bukan dari namanya.
+  - Nama file dibuat acak, lalu fotonya disimpan di folder `uploads`.
+  - Foto yang sudah tidak dipakai menu atau tempat makan mana pun ikut dihapus.
+  - Tes foto memakai folder sementara supaya foto asli tidak tersentuh.
+- **Hapus tempat makan** ([`c50a873`](https://github.com/Noryy17/0108_API_MakMur/commit/c50a873), [`de4d6c9`](https://github.com/Noryy17/0108_API_MakMur/commit/de4d6c9), [`c6deea8`](https://github.com/Noryy17/0108_API_MakMur/commit/c6deea8)): Sebelumnya tempat makan yang masih punya menu tidak bisa dihapus. Aturannya diubah supaya sesuai SRS.
+  - Menu dan favoritnya ikut terhapus dalam satu transaksi, sedangkan pengajuan User tetap ada.
+- **Postman** ([`b8b4af1`](https://github.com/Noryy17/0108_API_MakMur/commit/b8b4af1), [`4a75880`](https://github.com/Noryy17/0108_API_MakMur/commit/4a75880)): Koleksi Postman Admin berisi 39 permintaan untuk katalog, favorit, pengajuan, dan Admin.
+- **README** ([`c757006`](https://github.com/Noryy17/0108_API_MakMur/commit/c757006), [`c629f91`](https://github.com/Noryy17/0108_API_MakMur/commit/c629f91)): Cara menjalankan API, susunan database, dan daftar endpoint ditulis lengkap.
 - **Penyesuaian dengan SRS** ([`88be0e8`](https://github.com/Noryy17/0108_API_MakMur/commit/88be0e8), [`c680be7`](https://github.com/Noryy17/0108_API_MakMur/commit/c680be7), [`5fb9242`](https://github.com/Noryy17/0108_API_MakMur/commit/5fb9242), [`abd1e0f`](https://github.com/Noryy17/0108_API_MakMur/commit/abd1e0f), [`1d7dd79`](https://github.com/Noryy17/0108_API_MakMur/commit/1d7dd79)): Kolom jam buka dihapus karena tidak ada di SRS.
+- **Hasil minggu ini**: Semua endpoint yang dibutuhkan aplikasi sudah selesai, dan 34 tes otomatis lolos.
 
 ### Minggu 8, Pertemuan 16 (31 Desember 2026)
 
-- **Presentasi**: Penjelasan, demo, dan wawancara.
+**31 Desember 2026**
+
+- **Rencana presentasi**: Menjalankan API di laptop dan menunjukkan aplikasi mengambil data darinya.
+  - Menjelaskan alur token, pemeriksaan role, dan hubungan antartabel.
 
 ## Pengujian
 
