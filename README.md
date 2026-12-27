@@ -158,19 +158,44 @@ Status lain yang dipakai: 401 belum masuk atau sesi berakhir, 403 bukan Admin, 4
 
 Kata sandi disimpan sebagai hash bcrypt. Semua masukan pengguna dikirim ke MySQL secara terpisah dari perintah SQL-nya, sehingga tidak bisa mengubah isi perintah.
 
-## Progres
+## Progress mingguan
 
-Kode ini awalnya satu repo dengan aplikasi Android, lalu dipisah pada 27 Desember 2026. Riwayat commit sejak 15 Desember ikut dibawa ke sini. Push bertahapnya bisa dilihat di [aktivitas repo aplikasi](https://github.com/Noryy17/0108_MakMur/activity).
+Disusun dari riwayat commit. Klik kode di dalam kurung untuk melihat perubahannya.
 
-| Pertemuan | Dikerjakan | Yang dibuat |
-|---|---|---|
-| 13 (10 Des) | 15 Des | Tabel `user`, daftar, masuk, refresh token, dan keluar (`auth.js`, `session.js`, `validation.js`), koleksi Postman akun |
-| 14 (17 Des) | 21 Des | Tabel katalog (`002_catalog.sql`), data contoh (`seed-catalog.js`), daftar dan detail tempat makan (`catalog.js`) |
-| 15 (24 Des) | 24 Des | Pencarian dan filter (`catalog-search.js`), rute Admin (`admin.js`), pengangkatan Admin (`make-admin.js`), tes otomatis pertama |
-| | 27 Des | Favorit (`favorites.js`), pengajuan (`submissions.js`), foto (`photos.js`), tes tambahan, dan koleksi Postman Admin |
-| 16 (31 Des) | | Presentasi |
+Kode ini awalnya satu repo dengan aplikasi Android, lalu dipisah pada 27 Desember 2026. Riwayat commit sejak 15 Desember ikut dibawa ke sini. Push bertahapnya bisa dilihat di [aktivitas repo aplikasi](https://github.com/Noryy17/0108_MakMur/activity). Minggu 1 sampai 4 ada di [README aplikasi](https://github.com/Noryy17/0108_MakMur#progress-mingguan).
 
-Pertemuan 9 sampai 12 dan progres tampilannya ada di [README aplikasi](https://github.com/Noryy17/0108_MakMur#progres).
+### Minggu 5, Pertemuan 13 (10–16 Desember 2026)
+
+**15 Desember 2026**
+
+- **Akun dan token** ([`4503bd3`](https://github.com/Noryy17/0108_API_MakMur/commit/4503bd3)): Tabel `user`, daftar, masuk, refresh token, dan keluar dengan JWT, ditambah koleksi Postman akun.
+
+### Minggu 6, Pertemuan 14 (17–23 Desember 2026)
+
+**21 Desember 2026**
+
+- **Tabel dan data contoh** ([`b85bf0a`](https://github.com/Noryy17/0108_API_MakMur/commit/b85bf0a), [`dd71be2`](https://github.com/Noryy17/0108_API_MakMur/commit/dd71be2)): Tabel katalog dibuat saat `db:init`, dan `db:seed:catalog` mengisi data contoh.
+- **Endpoint katalog** ([`4625730`](https://github.com/Noryy17/0108_API_MakMur/commit/4625730), [`3ccb83d`](https://github.com/Noryy17/0108_API_MakMur/commit/3ccb83d)): Daftar dan detail tempat makan beserta menunya di `/api/places`.
+
+### Minggu 7, Pertemuan 15 (24–30 Desember 2026)
+
+**24 Desember 2026**
+
+- **Pencarian dan filter** ([`8745719`](https://github.com/Noryy17/0108_API_MakMur/commit/8745719)): Cari nama, lalu saring rasa, penyajian, dan harga (`catalog-search.js`).
+- **Admin** ([`b12716f`](https://github.com/Noryy17/0108_API_MakMur/commit/b12716f)): Tambah, ubah, dan hapus tempat makan, kategori, dan menu (`admin.js`), ditambah tes otomatis pertama.
+
+**27 Desember 2026**
+
+- **Favorit** ([`1b709cb`](https://github.com/Noryy17/0108_API_MakMur/commit/1b709cb)): Simpan, lihat, dan hapus favorit (`favorites.js`).
+- **Pengajuan** ([`a31a696`](https://github.com/Noryy17/0108_API_MakMur/commit/a31a696), [`7009902`](https://github.com/Noryy17/0108_API_MakMur/commit/7009902), [`9bb327c`](https://github.com/Noryy17/0108_API_MakMur/commit/9bb327c), [`ae62c6b`](https://github.com/Noryy17/0108_API_MakMur/commit/ae62c6b), [`b7a6d3d`](https://github.com/Noryy17/0108_API_MakMur/commit/b7a6d3d), [`a8f44e9`](https://github.com/Noryy17/0108_API_MakMur/commit/a8f44e9), [`a913bc6`](https://github.com/Noryy17/0108_API_MakMur/commit/a913bc6)): Tabel `submission`, pengiriman oleh User, peninjauan oleh Admin, dan tesnya.
+- **Foto** ([`f8faf3b`](https://github.com/Noryy17/0108_API_MakMur/commit/f8faf3b), [`4ed1166`](https://github.com/Noryy17/0108_API_MakMur/commit/4ed1166), [`5132c83`](https://github.com/Noryy17/0108_API_MakMur/commit/5132c83), [`5e7b569`](https://github.com/Noryy17/0108_API_MakMur/commit/5e7b569), [`5e3386b`](https://github.com/Noryy17/0108_API_MakMur/commit/5e3386b), [`6eed7c8`](https://github.com/Noryy17/0108_API_MakMur/commit/6eed7c8)): Unggah foto JPG atau PNG, penyimpanan di folder `uploads`, dan tesnya.
+- **Hapus tempat makan** ([`c50a873`](https://github.com/Noryy17/0108_API_MakMur/commit/c50a873), [`de4d6c9`](https://github.com/Noryy17/0108_API_MakMur/commit/de4d6c9), [`c6deea8`](https://github.com/Noryy17/0108_API_MakMur/commit/c6deea8)): Menu dan favoritnya ikut terhapus dalam satu transaksi.
+- **Postman dan README** ([`b8b4af1`](https://github.com/Noryy17/0108_API_MakMur/commit/b8b4af1), [`4a75880`](https://github.com/Noryy17/0108_API_MakMur/commit/4a75880), [`c757006`](https://github.com/Noryy17/0108_API_MakMur/commit/c757006), [`c629f91`](https://github.com/Noryy17/0108_API_MakMur/commit/c629f91)): Koleksi Postman Admin dan cara menjalankan API.
+- **Penyesuaian dengan SRS** ([`88be0e8`](https://github.com/Noryy17/0108_API_MakMur/commit/88be0e8), [`c680be7`](https://github.com/Noryy17/0108_API_MakMur/commit/c680be7), [`5fb9242`](https://github.com/Noryy17/0108_API_MakMur/commit/5fb9242), [`abd1e0f`](https://github.com/Noryy17/0108_API_MakMur/commit/abd1e0f), [`1d7dd79`](https://github.com/Noryy17/0108_API_MakMur/commit/1d7dd79)): Kolom jam buka dihapus karena tidak ada di SRS.
+
+### Minggu 8, Pertemuan 16 (31 Desember 2026)
+
+- **Presentasi**: Penjelasan, demo, dan wawancara.
 
 ## Pengujian
 
