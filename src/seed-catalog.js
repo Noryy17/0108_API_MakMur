@@ -1,6 +1,6 @@
 const db = require('./db')
 
-// Foto contoh dari Unsplash, dipotong tepat di piringnya. Fotografernya dicatat di docs/licenses.
+// Foto contoh dari Unsplash, dipotong tepat di piringnya. Fotografernya dicatat di docs/licenses pada repo aplikasi Android.
 const photo = (id, x, y, zoom) =>
   `https://images.unsplash.com/photo-${id}?w=600&h=600&fit=crop&crop=focalpoint` +
   `&fp-x=${x}&fp-y=${y}&fp-z=${zoom}&q=80&fm=webp`
