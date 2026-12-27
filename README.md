@@ -168,7 +168,16 @@ Kode ini awalnya satu repo dengan aplikasi Android, lalu dipisah pada 27 Desembe
 
 **15 Desember 2026**
 
-- **Akun dan token** ([`4503bd3`](https://github.com/Noryy17/0108_API_MakMur/commit/4503bd3)): Tabel `user`, daftar, masuk, refresh token, dan keluar dengan JWT, ditambah koleksi Postman akun.
+- **Akun dan token** ([`4503bd3`](https://github.com/Noryy17/0108_API_MakMur/commit/4503bd3)): Versi pertama API, berisi semua yang dibutuhkan untuk akun.
+  - Persiapan: `npm run setup` membuat `.env` dengan kunci JWT acak, lalu `npm run db:init` membuat database dan tabel `user`.
+  - Cek server: `GET /api/health` memastikan API dan database sudah tersambung.
+  - Daftar: nama, email, dan kata sandi diperiksa di server, lalu kata sandi di-hash dengan bcrypt. Email yang sudah dipakai ditolak dengan kode 409.
+  - Role: akun baru selalu menjadi `user`. Pendaftaran yang mengirim role sendiri akan ditolak.
+  - Masuk: email yang tidak terdaftar dan kata sandi yang salah mendapat pesan yang sama, yaitu "Email atau kata sandi salah."
+  - Token: access token berlaku 15 menit dan refresh token 7 hari. Di database hanya disimpan hash refresh token.
+  - Perbarui sesi: refresh token lama hanya bisa ditukar satu kali, walaupun permintaannya datang bersamaan.
+  - Keluar: sesi dihapus di server, jadi token yang lama langsung tidak berlaku.
+  - Koleksi Postman akun berisi 17 permintaan, termasuk kasus yang harus ditolak.
 
 ### Minggu 6, Pertemuan 14 (17–23 Desember 2026)
 
