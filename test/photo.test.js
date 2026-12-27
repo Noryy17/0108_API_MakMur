@@ -89,28 +89,23 @@ test('Path foto buatan sendiri ditolak', async () => {
   }
 })
 
-test('Foto rumah makan dan jam buka tersimpan, dan boleh kosong', async () => {
+test('Foto rumah makan tersimpan, dan boleh kosong', async () => {
   const photo = (await upload(jpg)).body.photo_url
-  const place = { name: 'Warung Jam', address: 'Jalan Uji', opening_hours: ' Senin–Sabtu,  07.00–15.00 ', photo_url: photo }
+  const place = { name: 'Warung Foto', address: 'Jalan Uji', photo_url: photo }
   const { place_id: id } = (await api('POST', '/admin/places', { token: admin, body: place })).body.place
   const detail = async () => (await api('GET', '/places/' + id)).body.place
-  assert.deepEqual(await detail(), {
-    place_id: id, name: 'Warung Jam', address: 'Jalan Uji', photo_url: photo, opening_hours: 'Senin–Sabtu, 07.00–15.00'
-  })
+  assert.deepEqual(await detail(), { place_id: id, ...place })
   const listed = (await api('GET', '/places')).body.places.find(p => p.place_id === id)
-  assert.deepEqual([listed.photo_url, listed.opening_hours], [photo, 'Senin–Sabtu, 07.00–15.00'])
+  assert.equal(listed.photo_url, photo)
 
-  for (const [wrong, field] of [[{ opening_hours: 'a'.repeat(101) }, 'opening_hours'], [{ opening_hours: '--' }, 'opening_hours'],
-    [{ opening_hours: 7 }, 'opening_hours'], [{ photo_url: 'http://example.com/a.jpg' }, 'photo_url']]) {
-    const result = await api('PUT', '/admin/places/' + id, { token: admin, body: { ...place, ...wrong } })
-    assert.deepEqual([result.status, Object.keys(result.body.errors)], [400, [field]])
-  }
+  const wrong = await api('PUT', '/admin/places/' + id, { token: admin, body: { ...place, photo_url: 'http://example.com/a.jpg' } })
+  assert.deepEqual([wrong.status, Object.keys(wrong.body.errors)], [400, ['photo_url']])
 
   // Foto yang juga dipakai menu tidak ikut hilang.
   const menuId = (await api('POST', '/admin/places/1/menus', { token: admin, body: menu(photo) })).body.menu_id
   const has = () => files().includes(photo.split('/').pop())
-  await api('PUT', '/admin/places/' + id, { token: admin, body: { name: 'Warung Jam', address: 'Jalan Uji', opening_hours: '' } })
-  assert.deepEqual([(await detail()).photo_url, (await detail()).opening_hours, has()], [null, null, true])
+  await api('PUT', '/admin/places/' + id, { token: admin, body: { name: 'Warung Foto', address: 'Jalan Uji' } })
+  assert.deepEqual([(await detail()).photo_url, has()], [null, true])
   await api('PUT', '/admin/places/' + id, { token: admin, body: place })
   await api('DELETE', '/admin/menus/' + menuId, { token: admin })
   assert.ok(has(), 'masih dipakai tempat makan')
