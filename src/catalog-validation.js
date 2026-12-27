@@ -37,11 +37,8 @@ function validatePlace(body) {
   const errors = {}
   const name = requiredText(body, 'name', 'Nama tempat makan', 100, errors)
   const address = requiredText(body, 'address', 'Alamat', 200, errors)
-  // Jam buka hanya diperiksa kalau diisi.
-  const openingHours = String(body?.opening_hours ?? '').trim()
-    ? requiredText(body, 'opening_hours', 'Jam buka', 100, errors) : null
   const photoUrl = optionalPhoto(body, errors)
-  return { name, address, openingHours, photoUrl, errors }
+  return { name, address, photoUrl, errors }
 }
 
 function validateCategory(body, withType) {
