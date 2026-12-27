@@ -161,14 +161,17 @@ Kata sandi disimpan sebagai hash bcrypt. Semua masukan pengguna dikirim ke MySQL
 
 ## Progres
 
-| Tanggal | Yang dikerjakan |
-|---|---|
-| 15 Desember 2026 | Daftar, masuk, refresh token, dan keluar dengan MySQL dan JWT, plus koleksi Postman akun |
-| 21 Desember 2026 | Tabel katalog, data contoh, dan rute daftar tempat makan |
-| 24 Desember 2026 | Pencarian, filter, dan rute Admin untuk tempat makan, kategori, dan menu |
-| 27 Desember 2026 | Favorit, pengajuan, unggah foto, tes otomatis, dan koleksi Postman Admin |
+Kode ini awalnya satu repo dengan aplikasi Android, lalu dipisah pada 27 Desember 2026. Riwayat commit sejak 15 Desember ikut dibawa ke sini. Push bertahapnya bisa dilihat di [aktivitas repo aplikasi](https://github.com/Noryy17/0108_MakMur/activity).
 
-Tanggalnya sesuai [riwayat commit](https://github.com/Noryy17/0108_API_MakMur/commits/main).
+| Pertemuan | Dikerjakan | Yang dibuat |
+|---|---|---|
+| 13 (10 Des) | 15 Des | Tabel `user`, daftar, masuk, refresh token, dan keluar (`auth.js`, `session.js`, `validation.js`), koleksi Postman akun |
+| 14 (17 Des) | 21 Des | Tabel katalog (`002_catalog.sql`), data contoh (`seed-catalog.js`), daftar dan detail tempat makan (`catalog.js`) |
+| 15 (24 Des) | 24 Des | Pencarian dan filter (`catalog-search.js`), rute Admin (`admin.js`), pengangkatan Admin (`make-admin.js`), tes otomatis pertama |
+| | 27 Des | Favorit (`favorites.js`), pengajuan (`submissions.js`), foto (`photos.js`), tes tambahan, dan koleksi Postman Admin |
+| 16 (31 Des) | | Presentasi |
+
+Pertemuan 9 sampai 12 dan progres tampilannya ada di [README aplikasi](https://github.com/Noryy17/0108_MakMur#progres).
 
 ## Pengujian
 
