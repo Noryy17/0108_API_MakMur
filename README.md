@@ -1,10 +1,22 @@
-# Backend MakMur
+# API MakMur
 
-REST API untuk aplikasi Android MakMur. Dibuat dengan Node.js, Express 5, dan MySQL. Gambaran seluruh proyek ada di [README utama](../README.md).
+REST API untuk MakMur, aplikasi Android pencari tempat makan murah di sekitar kampus. Dibuat dengan Node.js, Express 5, dan MySQL.
+
+| Repo | Isi |
+|---|---|
+| **0108_API_MakMur** (halaman ini) | REST API dan database |
+| [0108_MakMur](https://github.com/Noryy17/0108_MakMur) | Aplikasi Android, tampilan, dan panduan |
 
 ## Mulai
 
-Perlu Node.js 20 atau lebih baru dan MySQL dari XAMPP yang sudah menyala. Jalankan dari folder `backend`:
+Perlu Node.js 20 atau lebih baru dan MySQL dari XAMPP yang sudah menyala. Unduh repo ini, lalu masuk ke foldernya:
+
+```powershell
+git clone https://github.com/Noryy17/0108_API_MakMur.git
+cd 0108_API_MakMur
+```
+
+Setelah itu jalankan berurutan:
 
 | Urutan | Perintah | Kegunaan |
 |---|---|---|
@@ -37,6 +49,59 @@ npm.cmd run admin:grant -- email@contoh.com
 ```
 
 Tidak ada endpoint untuk ini, jadi hanya pemegang laptop server yang bisa melakukannya.
+
+## Susunan database
+
+```mermaid
+erDiagram
+  user ||--o{ favorite : menyimpan
+  user ||--o{ submission : mengirim
+  place ||--o{ favorite : disimpan
+  place ||--o{ menu : punya
+  menu ||--o{ menu_category : diberi
+  category ||--o{ menu_category : dipakai
+  user {
+    int user_id PK
+    string email UK
+    string password_hash
+    enum role
+  }
+  place {
+    int place_id PK
+    string name
+    string address
+    string photo_url
+    string opening_hours
+  }
+  menu {
+    int menu_id PK
+    int place_id FK
+    string name
+    int price
+    string photo_url
+    date verified_at
+  }
+  category {
+    int category_id PK
+    string name
+    enum type
+  }
+  menu_category {
+    int menu_id PK
+    int category_id PK
+  }
+  favorite {
+    int favorite_id PK
+    int user_id FK
+    int place_id FK
+  }
+  submission {
+    int submission_id PK
+    int user_id FK
+    enum type
+    enum status
+  }
+```
 
 ## Daftar endpoint
 
@@ -93,6 +158,17 @@ Status lain yang dipakai: 401 belum masuk atau sesi berakhir, 403 bukan Admin, 4
 | `setup.js`, `init-db.js`, `seed-catalog.js`, `make-admin.js` | Perintah npm di atas |
 
 Kata sandi disimpan sebagai hash bcrypt. Semua masukan pengguna dikirim ke MySQL secara terpisah dari perintah SQL-nya, sehingga tidak bisa mengubah isi perintah.
+
+## Progres
+
+| Tanggal | Yang dikerjakan |
+|---|---|
+| 15 Desember 2026 | Daftar, masuk, refresh token, dan keluar dengan MySQL dan JWT, plus koleksi Postman akun |
+| 21 Desember 2026 | Tabel katalog, data contoh, dan rute daftar tempat makan |
+| 24 Desember 2026 | Pencarian, filter, dan rute Admin untuk tempat makan, kategori, dan menu |
+| 27 Desember 2026 | Favorit, pengajuan, unggah foto, tes otomatis, dan koleksi Postman Admin |
+
+Tanggalnya sesuai [riwayat commit](https://github.com/Noryy17/0108_API_MakMur/commits/main).
 
 ## Pengujian
 
