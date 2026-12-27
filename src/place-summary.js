@@ -5,10 +5,10 @@ const db = require('./db')
 // join dan where hanya boleh berisi teks tetap dari kode, bukan masukan pengguna.
 async function placeSummaries(join = '', where = '', values = []) {
   const [places] = await db.execute(
-    'SELECT p.place_id, p.name, p.address, p.photo_url, p.opening_hours, COUNT(m.menu_id) AS menu_count, ' +
+    'SELECT p.place_id, p.name, p.address, p.photo_url, COUNT(m.menu_id) AS menu_count, ' +
     "DATE_FORMAT(MAX(m.verified_at), '%Y-%m-%d') AS verified_at " +
     'FROM place p ' + join + ' LEFT JOIN menu m ON m.place_id = p.place_id ' + where +
-    ' GROUP BY p.place_id, p.name, p.address, p.photo_url, p.opening_hours ORDER BY p.name, p.place_id',
+    ' GROUP BY p.place_id, p.name, p.address, p.photo_url ORDER BY p.name, p.place_id',
     values
   )
   if (places.length === 0) return places
