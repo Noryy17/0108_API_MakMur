@@ -43,24 +43,23 @@ async function rejectDuplicatePlace(connection, name, address, exceptId) {
 }
 
 admin.post('/places', async (req, res) => {
-  const { name, address, openingHours, photoUrl, errors } = validatePlace(req.body)
+  const { name, address, photoUrl, errors } = validatePlace(req.body)
   if (Object.keys(errors).length) return invalid(res, errors)
   await rejectDuplicatePlace(db, name, address, 0)
   const [result] = await db.execute(
-    'INSERT INTO place (name, address, opening_hours, photo_url) VALUES (?, ?, ?, ?)', [name, address, openingHours, photoUrl]
+    'INSERT INTO place (name, address, photo_url) VALUES (?, ?, ?)', [name, address, photoUrl]
   )
   res.status(201).json({ message: 'Tempat makan ditambahkan.', place: { place_id: result.insertId, name, address } })
 })
 
 admin.put('/places/:id', async (req, res) => {
-  const { name, address, openingHours, photoUrl, errors } = validatePlace(req.body)
+  const { name, address, photoUrl, errors } = validatePlace(req.body)
   if (Object.keys(errors).length) return invalid(res, errors)
   await rejectDuplicatePlace(db, name, address, req.id)
   const [places] = await db.execute('SELECT photo_url FROM place WHERE place_id = ?', [req.id])
   if (places.length === 0) throw new Rejected(404, 'Tempat makan tidak ditemukan.')
   await db.execute(
-    'UPDATE place SET name = ?, address = ?, opening_hours = ?, photo_url = ? WHERE place_id = ?',
-    [name, address, openingHours, photoUrl, req.id]
+    'UPDATE place SET name = ?, address = ?, photo_url = ? WHERE place_id = ?', [name, address, photoUrl, req.id]
   )
   await removeUnusedPhoto(places[0].photo_url)
   res.json({ message: 'Perubahan disimpan.', place: { place_id: req.id, name, address } })
