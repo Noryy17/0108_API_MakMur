@@ -1,6 +1,10 @@
 const MAX_ID = 4294967295
 const MAX_PRICE = 10000000
 const MAX_MESSAGE = 1000
+const MAX_NOTE = 200
+
+// Batas harga sesuai SRS 3.3 (REQ-CAT-003). Dipakai pencarian katalog dan favorit.
+const PRICE_LIMITS = ['15000', '25000', '35000']
 
 function parseId(value) {
   if (!/^[1-9]\d*$/.test(String(value)) || Number(value) > MAX_ID) return null
@@ -117,4 +121,16 @@ function validateSubmission(body) {
   return { type, placeName, placeAddress, message: message || null, errors }
 }
 
-module.exports = { parseId, isUploadedPhoto, validatePlace, validateCategory, validateMenu, validateSubmission, today }
+// Catatan favorit boleh kosong. Mengosongkannya berarti menghapus catatan itu.
+function validateNote(body) {
+  const errors = {}
+  const value = body?.note ?? ''
+  const note = typeof value === 'string' ? value.replace(/\r\n?/g, '\n').trim() : ''
+  if (typeof value !== 'string') errors.note = 'Catatan harus berupa teks.'
+  else if (Array.from(note).length > MAX_NOTE) errors.note = 'Catatan maksimal ' + MAX_NOTE + ' karakter.'
+  return { note: note || null, errors }
+}
+
+module.exports = {
+  PRICE_LIMITS, parseId, isUploadedPhoto, validatePlace, validateCategory, validateMenu, validateSubmission, validateNote, today
+}
