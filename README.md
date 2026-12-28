@@ -93,6 +93,7 @@ erDiagram
     int favorite_id PK
     int user_id FK
     int place_id FK
+    string note
   }
   submission {
     int submission_id PK
@@ -117,8 +118,9 @@ Alamat dasarnya `http://127.0.0.1:3007/api`. Dari emulator Android, alamatnya `h
 | GET | `/places` | Umum | Daftar tempat makan |
 | GET | `/places/:id` | Umum | Detail dan semua menunya |
 | GET | `/places/search` | Umum | Mencari dan memfilter. Parameter: `q`, `taste`, `serving`, `maxPrice` |
-| GET | `/favorites` | User | Daftar favorit |
+| GET | `/favorites` | User | Daftar favorit. Parameter pilihan: `q`, `maxPrice` |
 | PUT, DELETE | `/favorites/:placeId` | User | Menyimpan atau menghapus favorit |
+| PUT | `/favorites/:placeId/note` | User | Menulis, mengubah, atau mengosongkan catatan favorit |
 | POST | `/submissions` | User | Mengirim usulan warung, saran, atau kritik |
 | POST | `/admin/places` | Admin | Menambah tempat makan |
 | PUT, DELETE | `/admin/places/:id` | Admin | Mengubah tempat makan, atau menghapusnya beserta menu dan favoritnya |
@@ -128,7 +130,7 @@ Alamat dasarnya `http://127.0.0.1:3007/api`. Dari emulator Android, alamatnya `h
 | PUT, DELETE | `/admin/categories/:id` | Admin | Mengubah atau menghapus kategori |
 | POST | `/admin/photos` | Admin | Mengunggah foto JPG atau PNG, maksimal 5 MB |
 | GET | `/admin/submissions` | Admin | Daftar pengajuan |
-| GET | `/admin/submissions/:id` | Admin | Detail pengajuan |
+| GET, DELETE | `/admin/submissions/:id` | Admin | Melihat detail atau menghapus pengajuan |
 | PUT | `/admin/submissions/:id/status` | Admin | Menandai `reviewed` atau `pending` |
 
 `maxPrice` hanya menerima 15000, 25000, atau 35000. Foto yang diunggah bisa dibuka lewat `/uploads/<nama file>`, tanpa awalan `/api`.
@@ -226,7 +228,20 @@ Kode ini awalnya satu repo dengan aplikasi Android, lalu dipisah pada 27 Desembe
 - **Postman** ([`b8b4af1`](https://github.com/Noryy17/0108_API_MakMur/commit/b8b4af1), [`4a75880`](https://github.com/Noryy17/0108_API_MakMur/commit/4a75880)): Koleksi Postman Admin berisi 39 permintaan untuk katalog, favorit, pengajuan, dan Admin.
 - **README** ([`c757006`](https://github.com/Noryy17/0108_API_MakMur/commit/c757006), [`c629f91`](https://github.com/Noryy17/0108_API_MakMur/commit/c629f91)): Cara menjalankan API, susunan database, dan daftar endpoint ditulis lengkap.
 - **Penyesuaian dengan SRS** ([`88be0e8`](https://github.com/Noryy17/0108_API_MakMur/commit/88be0e8), [`c680be7`](https://github.com/Noryy17/0108_API_MakMur/commit/c680be7), [`5fb9242`](https://github.com/Noryy17/0108_API_MakMur/commit/5fb9242), [`abd1e0f`](https://github.com/Noryy17/0108_API_MakMur/commit/abd1e0f), [`1d7dd79`](https://github.com/Noryy17/0108_API_MakMur/commit/1d7dd79)): Kolom jam buka dihapus karena tidak ada di SRS.
-- **Hasil minggu ini**: Semua endpoint yang dibutuhkan aplikasi sudah selesai, dan 34 tes otomatis lolos.
+
+**28 Desember 2026**
+
+Bagian ini dikerjakan setelah mendapat masukan supaya favorit dan pengajuan lebih lengkap.
+
+- **Cari dan filter favorit** ([`30c1c1b`](https://github.com/Noryy17/0108_API_MakMur/commit/30c1c1b), [`6e9cf30`](https://github.com/Noryy17/0108_API_MakMur/commit/6e9cf30), [`842c00f`](https://github.com/Noryy17/0108_API_MakMur/commit/842c00f)): `GET /api/favorites` menerima `q` dan `maxPrice`.
+  - Kata kunci dicocokkan dengan nama warung, alamat, catatan, dan nama menu, tetapi hanya di favorit milik akun yang login.
+  - Kalau batas harga ikut dipakai, nama menu dan harganya harus cocok pada menu yang sama.
+  - Daftar batas harga dipakai bersama oleh pencarian katalog dan favorit, jadi cukup diubah di satu tempat.
+- **Catatan favorit** ([`1d4318f`](https://github.com/Noryy17/0108_API_MakMur/commit/1d4318f), [`4539713`](https://github.com/Noryy17/0108_API_MakMur/commit/4539713)): Tabel `favorite` mendapat kolom `note`, dan `PUT /api/favorites/:placeId/note` mengubah isinya.
+  - `db:init` menambahkan kolomnya ke database lama tanpa menghapus data.
+- **Hapus pengajuan** ([`5e735fb`](https://github.com/Noryy17/0108_API_MakMur/commit/5e735fb)): `DELETE /api/admin/submissions/:id` hanya bisa dipakai Admin.
+- **Pengujian** ([`531eb2e`](https://github.com/Noryy17/0108_API_MakMur/commit/531eb2e), [`24c636d`](https://github.com/Noryy17/0108_API_MakMur/commit/24c636d), [`5b9e33e`](https://github.com/Noryy17/0108_API_MakMur/commit/5b9e33e)): Tiga tes otomatis dan lima permintaan Postman ditambahkan.
+- **Hasil minggu ini**: Semua endpoint yang dibutuhkan aplikasi sudah selesai, dan 37 tes otomatis lolos.
 
 ### Minggu 8, Pertemuan 16 (31 Desember 2026)
 
@@ -241,7 +256,7 @@ Kode ini awalnya satu repo dengan aplikasi Android, lalu dipisah pada 27 Desembe
 npm.cmd test
 ```
 
-Ada 34 tes. MySQL harus menyala, tetapi server tidak perlu. Tes membuat database `makmur_test`, menyalakan servernya sendiri di port 3017, lalu membersihkannya lagi. Database `makmur` tidak disentuh.
+Ada 37 tes. MySQL harus menyala, tetapi server tidak perlu. Tes membuat database `makmur_test`, menyalakan servernya sendiri di port 3017, lalu membersihkannya lagi. Database `makmur` tidak disentuh.
 
 ### Postman
 
@@ -250,9 +265,9 @@ Import dua file di folder `postman`, lalu jalankan dengan **Run collection** sam
 | Koleksi | Isi | Persiapan |
 |---|---|---|
 | `MakMur-Auth` | 17 permintaan, 29 pemeriksaan | Tidak ada |
-| `MakMur-Katalog-Admin` | 39 permintaan, 59 pemeriksaan | Isi `adminEmail` dan `adminPassword` di tab Variables, kolom Current value |
+| `MakMur-Katalog-Admin` | 44 permintaan, 65 pemeriksaan | Isi `adminEmail` dan `adminPassword` di tab Variables, kolom Current value |
 
-Status 400, 401, 403, 404, dan 409 memang diharapkan pada beberapa permintaan. Koleksi kedua menghapus lagi tempat makan, kategori, dan menu yang dibuatnya. Setiap putaran meninggalkan satu akun dummy, dan koleksi kedua juga meninggalkan satu pengajuan dummy.
+Status 400, 401, 403, 404, dan 409 memang diharapkan pada beberapa permintaan. Koleksi kedua menghapus lagi tempat makan, kategori, menu, dan pengajuan yang dibuatnya. Setiap putaran meninggalkan satu akun dummy.
 
 Masuk lewat Postman mengakhiri sesi akun yang sama di aplikasi, karena satu akun hanya punya satu sesi aktif.
 
