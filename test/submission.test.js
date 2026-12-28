@@ -73,7 +73,7 @@ test('REQ-SUB-005 saran beberapa baris tersimpan utuh', async () => {
 test('REQ-SUB-007 daftar dan detail hanya untuk Admin', async () => {
   for (const [method, url, body] of [
     ['GET', '/admin/submissions'], ['GET', '/admin/submissions/1'],
-    ['PUT', '/admin/submissions/1/status', { status: 'reviewed' }]
+    ['PUT', '/admin/submissions/1/status', { status: 'reviewed' }], ['DELETE', '/admin/submissions/1']
   ]) {
     assert.equal((await api(method, url, { body })).status, 401)
     assert.equal((await api(method, url, { body, token: a })).status, 403)
@@ -99,4 +99,15 @@ test('Admin menandai pengajuan, lalu yang belum dicek tampil paling atas', async
   assert.equal((await mark(999, 'reviewed')).status, 404)
   assert.equal((await api('GET', '/admin/submissions/999', { token: admin })).status, 404)
   assert.equal((await api('GET', '/admin/submissions/abc', { token: admin })).status, 400)
+})
+
+test('Admin menghapus satu pengajuan tanpa mengubah data lain', async () => {
+  const before = [await count('submission'), await count('user'), await count('place')]
+  const { submission_id: id } = (await send(usulan)).body
+  assert.equal((await api('DELETE', '/admin/submissions/' + id, { token: a })).status, 403)
+  assert.equal((await api('DELETE', '/admin/submissions/' + id, { token: admin })).status, 200)
+  assert.equal((await api('GET', '/admin/submissions/' + id, { token: admin })).status, 404)
+  assert.equal((await api('DELETE', '/admin/submissions/' + id, { token: admin })).status, 404)
+  assert.equal((await api('DELETE', '/admin/submissions/abc', { token: admin })).status, 400)
+  assert.deepEqual([await count('submission'), await count('user'), await count('place')], before)
 })
