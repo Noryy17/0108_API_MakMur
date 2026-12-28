@@ -218,6 +218,13 @@ admin.put('/submissions/:id/status', async (req, res) => {
   res.json({ message: status === 'reviewed' ? 'Ditandai sudah dicek.' : 'Ditandai belum dicek.' })
 })
 
+// Hanya pengajuannya yang dihapus. Akun pengirim dan katalog tidak berubah.
+admin.delete('/submissions/:id', async (req, res) => {
+  const [result] = await db.execute('DELETE FROM submission WHERE submission_id = ?', [req.id])
+  if (result.affectedRows === 0) throw new Rejected(404, 'Pengajuan tidak ditemukan.')
+  res.json({ message: 'Pengajuan dihapus.' })
+})
+
 // Mengubah Rejected menjadi jawaban JSON. Error lain diteruskan ke server.js.
 admin.use((error, req, res, next) => {
   if (!(error instanceof Rejected)) return next(error)
