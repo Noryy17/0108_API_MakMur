@@ -1,7 +1,5 @@
 const db = require('./db')
-
-// Batas harga sesuai SRS 3.3 (REQ-CAT-003).
-const PRICE_LIMITS = ['15000', '25000', '35000']
+const { PRICE_LIMITS } = require('./catalog-validation')
 
 // Mengubah teks ID kategori dari URL menjadi angka. Hasil null berarti tidak valid.
 function categoryId(value) {
