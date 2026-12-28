@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "MakMur 02 - Katalog, favorit, pengajuan, dan Admin",
-    "description": "Isi adminEmail dan adminPassword di tab Variables pada kolom Current value saja, lalu jalankan semua permintaan berurutan dengan Runner. Tempat makan, kategori, dan menu uji dihapus lagi di akhir. Satu akun dummy dan satu pengajuan dummy tetap tersimpan setiap putaran.",
+    "description": "Isi adminEmail dan adminPassword di tab Variables pada kolom Current value saja, lalu jalankan semua permintaan berurutan dengan Runner. Tempat makan, kategori, menu, dan pengajuan uji dihapus lagi di akhir. Satu akun dummy tetap tersimpan setiap putaran.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -443,7 +443,99 @@
           "response": []
         },
         {
-          "name": "15 - Hapus favorit",
+          "name": "15 - Tulis catatan favorit",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/favorites/{{placeId}}/note",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{userToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"note\": \"Catatan {{run}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "const hasil = pm.response.json();"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "16 - Cari favorit lewat catatannya",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/favorites?q=Catatan%20{{run}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{userToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "const hasil = pm.response.json();",
+                  "pm.test(\"Warung dan catatannya ketemu\", function () { pm.expect(hasil.places.length).to.eql(1); pm.expect(hasil.places[0].note).to.eql(\"Catatan \" + pm.collectionVariables.get(\"run\")); });"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "17 - Batas harga favorit di luar pilihan",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/favorites?maxPrice=20000",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{userToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", function () { pm.response.to.have.status(400); });",
+                  "const hasil = pm.response.json();"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "18 - Hapus favorit",
           "request": {
             "method": "DELETE",
             "url": "{{baseUrl}}/favorites/{{placeId}}",
@@ -469,7 +561,7 @@
           "response": []
         },
         {
-          "name": "16 - Daftar favorit kembali kosong",
+          "name": "19 - Daftar favorit kembali kosong",
           "request": {
             "method": "GET",
             "url": "{{baseUrl}}/favorites",
@@ -501,7 +593,7 @@
       "name": "Pengajuan",
       "item": [
         {
-          "name": "17 - Tanpa sesi ditolak",
+          "name": "20 - Tanpa sesi ditolak",
           "request": {
             "method": "POST",
             "url": "{{baseUrl}}/submissions",
@@ -536,7 +628,7 @@
           "response": []
         },
         {
-          "name": "18 - Usulan tanpa alamat",
+          "name": "21 - Usulan tanpa alamat",
           "request": {
             "method": "POST",
             "url": "{{baseUrl}}/submissions",
@@ -576,7 +668,7 @@
           "response": []
         },
         {
-          "name": "19 - Saran berisi spasi saja",
+          "name": "22 - Saran berisi spasi saja",
           "request": {
             "method": "POST",
             "url": "{{baseUrl}}/submissions",
@@ -616,7 +708,7 @@
           "response": []
         },
         {
-          "name": "20 - Kirim usulan warung",
+          "name": "23 - Kirim usulan warung",
           "request": {
             "method": "POST",
             "url": "{{baseUrl}}/submissions",
@@ -656,7 +748,7 @@
           "response": []
         },
         {
-          "name": "21 - Usulan tidak langsung masuk katalog",
+          "name": "24 - Usulan tidak langsung masuk katalog",
           "request": {
             "method": "GET",
             "url": "{{baseUrl}}/places",
@@ -683,7 +775,7 @@
       "name": "Admin",
       "item": [
         {
-          "name": "22 - User biasa ditolak",
+          "name": "25 - User biasa ditolak",
           "request": {
             "method": "GET",
             "url": "{{baseUrl}}/admin/categories",
@@ -709,7 +801,7 @@
           "response": []
         },
         {
-          "name": "23 - Tempat makan tanpa isi",
+          "name": "26 - Tempat makan tanpa isi",
           "request": {
             "method": "POST",
             "url": "{{baseUrl}}/admin/places",
@@ -750,7 +842,7 @@
           "response": []
         },
         {
-          "name": "24 - Tambah tempat makan",
+          "name": "27 - Tambah tempat makan",
           "request": {
             "method": "POST",
             "url": "{{baseUrl}}/admin/places",
@@ -790,7 +882,7 @@
           "response": []
         },
         {
-          "name": "25 - Ubah alamat tempat makan",
+          "name": "28 - Ubah alamat tempat makan",
           "request": {
             "method": "PUT",
             "url": "{{baseUrl}}/admin/places/{{newPlaceId}}",
@@ -829,7 +921,7 @@
           "response": []
         },
         {
-          "name": "26 - Tambah kategori",
+          "name": "29 - Tambah kategori",
           "request": {
             "method": "POST",
             "url": "{{baseUrl}}/admin/categories",
@@ -869,7 +961,7 @@
           "response": []
         },
         {
-          "name": "27 - Kategori yang sama ditolak",
+          "name": "30 - Kategori yang sama ditolak",
           "request": {
             "method": "POST",
             "url": "{{baseUrl}}/admin/categories",
@@ -908,7 +1000,7 @@
           "response": []
         },
         {
-          "name": "28 - Menu dengan harga salah",
+          "name": "31 - Menu dengan harga salah",
           "request": {
             "method": "POST",
             "url": "{{baseUrl}}/admin/places/{{newPlaceId}}/menus",
@@ -948,7 +1040,7 @@
           "response": []
         },
         {
-          "name": "29 - Tambah menu",
+          "name": "32 - Tambah menu",
           "request": {
             "method": "POST",
             "url": "{{baseUrl}}/admin/places/{{newPlaceId}}/menus",
@@ -988,7 +1080,7 @@
           "response": []
         },
         {
-          "name": "30 - Ubah harga menu",
+          "name": "33 - Ubah harga menu",
           "request": {
             "method": "PUT",
             "url": "{{baseUrl}}/admin/menus/{{menuId}}",
@@ -1027,7 +1119,7 @@
           "response": []
         },
         {
-          "name": "31 - Perubahan terlihat di katalog",
+          "name": "34 - Perubahan terlihat di katalog",
           "request": {
             "method": "GET",
             "url": "{{baseUrl}}/places/{{newPlaceId}}",
@@ -1049,7 +1141,7 @@
           "response": []
         },
         {
-          "name": "32 - Tambah menu kedua",
+          "name": "35 - Tambah menu kedua",
           "request": {
             "method": "POST",
             "url": "{{baseUrl}}/admin/places/{{newPlaceId}}/menus",
@@ -1087,7 +1179,7 @@
           "response": []
         },
         {
-          "name": "33 - Daftar pengajuan",
+          "name": "36 - Daftar pengajuan",
           "request": {
             "method": "GET",
             "url": "{{baseUrl}}/admin/submissions",
@@ -1114,7 +1206,7 @@
           "response": []
         },
         {
-          "name": "34 - Tandai pengajuan sudah dicek",
+          "name": "37 - Tandai pengajuan sudah dicek",
           "request": {
             "method": "PUT",
             "url": "{{baseUrl}}/admin/submissions/{{submissionId}}/status",
@@ -1153,7 +1245,7 @@
           "response": []
         },
         {
-          "name": "35 - Detail pengajuan",
+          "name": "38 - Detail pengajuan",
           "request": {
             "method": "GET",
             "url": "{{baseUrl}}/admin/submissions/{{submissionId}}",
@@ -1180,7 +1272,59 @@
           "response": []
         },
         {
-          "name": "36 - Hapus menu",
+          "name": "39 - Hapus pengajuan",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/admin/submissions/{{submissionId}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "const hasil = pm.response.json();"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "40 - Pengajuan sudah tidak ada",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/admin/submissions/{{submissionId}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", function () { pm.response.to.have.status(404); });",
+                  "const hasil = pm.response.json();"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "41 - Hapus menu",
           "request": {
             "method": "DELETE",
             "url": "{{baseUrl}}/admin/menus/{{menuId}}",
@@ -1206,7 +1350,7 @@
           "response": []
         },
         {
-          "name": "37 - Hapus kategori",
+          "name": "42 - Hapus kategori",
           "request": {
             "method": "DELETE",
             "url": "{{baseUrl}}/admin/categories/{{categoryId}}",
@@ -1232,7 +1376,7 @@
           "response": []
         },
         {
-          "name": "38 - Hapus tempat makan beserta menunya",
+          "name": "43 - Hapus tempat makan beserta menunya",
           "request": {
             "method": "DELETE",
             "url": "{{baseUrl}}/admin/places/{{newPlaceId}}",
@@ -1259,7 +1403,7 @@
           "response": []
         },
         {
-          "name": "39 - Menunya ikut terhapus",
+          "name": "44 - Menunya ikut terhapus",
           "request": {
             "method": "GET",
             "url": "{{baseUrl}}/places/search?q=Menu%20kedua%20{{run}}",
