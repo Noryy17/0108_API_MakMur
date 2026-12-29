@@ -23,7 +23,7 @@ catalog.get('/:id', async (req, res) => {
   if (places.length === 0) return res.status(404).json({ message: 'Tempat makan tidak ditemukan.' })
 
   const [rows] = await db.execute(
-    "SELECT m.menu_id, m.name, m.price, m.photo_url, m.available, DATE_FORMAT(m.verified_at, '%Y-%m-%d') AS verified_at, c.category_id, c.name AS category_name, c.type AS category_type " +
+    "SELECT m.menu_id, m.name, m.price, m.photo_url, DATE_FORMAT(m.verified_at, '%Y-%m-%d') AS verified_at, c.category_id, c.name AS category_name, c.type AS category_type " +
       'FROM menu m LEFT JOIN menu_category mc ON mc.menu_id = m.menu_id ' +
       'LEFT JOIN category c ON c.category_id = mc.category_id ' +
       'WHERE m.place_id = ? ORDER BY m.name, m.menu_id, c.type, c.name',
@@ -34,7 +34,6 @@ catalog.get('/:id', async (req, res) => {
     if (!menus.has(row.menu_id)) {
       menus.set(row.menu_id, {
         menu_id: row.menu_id, name: row.name, price: row.price, photo_url: row.photo_url,
-        available: row.available === null ? null : Boolean(row.available),
         verified_at: row.verified_at, categories: []
       })
     }
