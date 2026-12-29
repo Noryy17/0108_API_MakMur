@@ -241,6 +241,11 @@ Bagian ini dikerjakan setelah mendapat masukan supaya favorit dan pengajuan lebi
   - `db:init` menambahkan kolomnya ke database lama tanpa menghapus data.
 - **Hapus pengajuan** ([`5e735fb`](https://github.com/Noryy17/0108_API_MakMur/commit/5e735fb)): `DELETE /api/admin/submissions/:id` hanya bisa dipakai Admin.
 - **Pengujian** ([`531eb2e`](https://github.com/Noryy17/0108_API_MakMur/commit/531eb2e), [`24c636d`](https://github.com/Noryy17/0108_API_MakMur/commit/24c636d), [`5b9e33e`](https://github.com/Noryy17/0108_API_MakMur/commit/5b9e33e)): Tiga tes otomatis dan lima permintaan Postman ditambahkan.
+
+**29 Desember 2026**
+
+- **Kolom `available` dihapus** ([`a33d3c0`](https://github.com/Noryy17/0108_API_MakMur/commit/a33d3c0), [`5959534`](https://github.com/Noryy17/0108_API_MakMur/commit/5959534)): Kolom di tabel `menu` ini sisa rancangan lama. Di SRS terakhir sudah tidak ada, dan nilainya tidak pernah diisi.
+  - `db:init` juga menghapusnya dari database lama. Data menu yang lain tidak berubah.
 - **Hasil minggu ini**: Semua endpoint yang dibutuhkan aplikasi sudah selesai, dan 37 tes otomatis lolos.
 
 ### Minggu 8, Pertemuan 16 (31 Desember 2026)
