@@ -17,7 +17,6 @@ CREATE TABLE IF NOT EXISTS menu (
   name VARCHAR(100) NOT NULL,
   price INT UNSIGNED NOT NULL,
   photo_url VARCHAR(500) NULL,
-  available BOOLEAN NULL,
   verified_at DATE NOT NULL,
   CONSTRAINT fk_menu_place FOREIGN KEY (place_id) REFERENCES place (place_id)
     ON DELETE RESTRICT
@@ -32,3 +31,6 @@ CREATE TABLE IF NOT EXISTS menu_category (
   CONSTRAINT fk_menu_category_category FOREIGN KEY (category_id) REFERENCES category (category_id)
     ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Status ketersediaan dari rancangan lama tidak ada di SRS C.4 dan tidak pernah diisi.
+ALTER TABLE menu DROP COLUMN IF EXISTS available;
